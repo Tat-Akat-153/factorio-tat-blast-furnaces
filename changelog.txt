@@ -1,0 +1,15 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-15
+  Features:
+    - Added small, medium and large blast furnaces with 2x, 16x and 128x smelting speed.
+    - Added 3x3, 5x5 and 7x7 buildings with distinct procedural artwork and animations.
+    - Added coal-assisted iron reduction: 10 iron ore + 1 coal -> 10 iron plates.
+    - With Space Age, added coal-assisted iron melting: 10 iron ore + 1 coal -> 100 molten iron.
+    - Added one, two and three molten-iron outlets to the respective tiers.
+    - Added three sequential technologies and progressively higher module slots.
+    - Added circuit-network support, quality support, productivity effects and pollution.
+    - Added English and Simplified Chinese localization.
+  Compatibility:
+    - Targets Factorio 2.1 and optionally integrates with Space Age.
+    - Uses a dedicated blast-furnace recipe category to avoid changing vanilla smelting.

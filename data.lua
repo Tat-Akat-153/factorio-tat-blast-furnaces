@@ -1,0 +1,5 @@
+require("prototypes.categories")
+require("prototypes.entities")
+require("prototypes.recipes")
+require("prototypes.technologies")
+require("prototypes.remnants")

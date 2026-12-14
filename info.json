@@ -1,0 +1,21 @@
+{
+  "name": "tat-blast-furnaces",
+  "version": "1.0.0",
+  "title": "Tat's Blast Furnaces - 2x / 16x / 128x",
+  "author": "Tat-Akat-153",
+  "contact": "https://github.com/Tat-Akat-153/factorio-tat-blast-furnaces/issues",
+  "homepage": "https://github.com/Tat-Akat-153/factorio-tat-blast-furnaces",
+  "description": "Adds three animated electric blast furnaces with 2x, 16x and 128x smelting speed. Consumes iron ore and coal; with Space Age it can produce either iron plates or molten iron. Includes custom graphics, sounds, circuit-network support, modules, quality and bilingual localization.\n\n加入小型、中型、大型三级电动高炉，冶炼速度分别为原版石炉基准的 2、16、128 倍。消耗铁矿石与煤炭；启用 Space Age 后可选择生产铁板或熔融铁。包含原创程序绘制的建筑、图标、炉火与机械动画，并支持电路、模块、质量和中英文本地化。",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0",
+    "? space-age >= 2.1.0"
+  ],
+  "package": {
+    "ignore": [
+      "tools",
+      "*.psd",
+      "*.md"
+    ]
+  }
+}
