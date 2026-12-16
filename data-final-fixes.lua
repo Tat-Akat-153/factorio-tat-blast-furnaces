@@ -1,20 +1,39 @@
--- Keep the custom category limited to our machines, while retaining compatibility
--- with mods that add their own blast-furnace recipes after data.lua.
+-- Compatibility pass. Nothing here changes vanilla smelting recipes or other
+-- machines. It only keeps the independent blast-furnace chain constructible.
 local category = data.raw["recipe-category"]["tat-blast-smelting"]
 if category then
   category.order = "z[tat-blast-smelting]"
 end
 
--- Some overhaul mods hide or remove the legacy direct iron-plate recipe under
--- Space Age. Our independent coal reduction recipe must remain researchable.
-local plates = data.raw.recipe["tat-blast-iron-plates"]
-if plates then
-  plates.enabled = false
-  plates.hidden = false
+for _, recipe_name in pairs(blast_furnace_recipes) do
+  local recipe = data.raw.recipe[recipe_name]
+  if recipe then
+    recipe.enabled = false
+    recipe.hidden = false
+    recipe.categories = {"tat-blast-smelting"}
+    -- Some overhaul libraries replace ingredients with invalid tier items
+    -- during data-updates. Restore this mod's explicit batch if an ingredient
+    -- disappeared; otherwise retain compatible modded adjustments.
+    local valid = true
+    for _, ingredient in pairs(recipe.ingredients or {}) do
+      if ingredient.type == "item" and not data.raw.item[ingredient.name] then
+        valid = false
+      end
+    end
+    if not valid then
+      recipe.ingredients = {
+        {type = "item", name = "iron-ore", amount = blast_furnace_batch.ore},
+        {type = "item", name = "coal", amount = blast_furnace_batch.coal}
+      }
+    end
+  end
 end
 
-local molten = data.raw.recipe["tat-blast-molten-iron"]
-if molten then
-  molten.enabled = false
-  molten.hidden = false
+-- Space Age's molten iron cannot be barreled by design. Do not add barrels or
+-- copy this recipe into foundries; the dedicated output boxes are intentional.
+for _, tier in ipairs(blast_furnace_tiers) do
+  local machine = data.raw["assembling-machine"]["tat-blast-furnace-" .. tier.key]
+  if machine then
+    machine.crafting_categories = {"tat-blast-smelting"}
+  end
 end

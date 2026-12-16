@@ -1,3 +1,4 @@
+require("prototypes.settings")
 require("prototypes.categories")
 require("prototypes.entities")
 require("prototypes.recipes")

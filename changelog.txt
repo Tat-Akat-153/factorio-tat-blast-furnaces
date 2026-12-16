@@ -1,4 +1,23 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+Date: 2026-12-17
+  Graphics:
+    - Completely redrew all three buildings as shaded isometric procedural models with bevels, weathered steel, refractory brick, rivets, ducts, platforms and electrical cabinets.
+    - Added separate animated furnace glow, rotating fan and piston machinery, status lamps and rising smoke layers.
+    - Redesigned item icons, recipe icons and technology icons with clear silhouettes at GUI sizes.
+    - Added matching custom wreck sprites and a subtle water reflection.
+  Changes:
+    - Kept save-compatible entity, item, recipe and technology internal names.
+    - Unified both iron recipes around a 32-second, 10-ore + 1-coal batch: 10 plates or 100 molten iron.
+    - Added one shared molten-iron fluid box with one, two or three north outlets by tier; outlets disappear for the plate recipe.
+    - Added a shared fast-replacement group; direct next-upgrade links are omitted because Factorio 2.1 requires identical collision boxes for upgrades.
+    - Corrected collision boxes, circuit anchors, module-icon layout and drawing heights for 3x3, 5x5 and 7x7 machines.
+    - Improved technology prerequisite and science-pack fallback handling for modded 2.1 games.
+    - Expanded English and Simplified Chinese descriptions with exact batch times and power values.
+  Compatibility:
+    - Verified against Factorio 2.1.25 with Space Age and without Space Age.
+    - Molten iron remains optional and does not require Vulcanus, calcite or the foundry.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.0
 Date: 2026-12-15
   Features:

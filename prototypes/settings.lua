@@ -1,5 +1,5 @@
--- Central balance table. Speeds are relative to the stone furnace's 1x speed.
--- Every recipe processes 10 ore and 1 coal in 32 seconds at crafting speed 1.
+-- Central balance table. crafting_speed is directly the multiplier relative
+-- to the stone furnace's 1x smelting speed.
 blast_furnace_tiers = {
   {
     key = "small",
@@ -12,7 +12,8 @@ blast_furnace_tiers = {
     size = 3,
     modules = 2,
     fluid_volume = 500,
-    pipe_offset = 1,
+    pipe_offsets = {0},
+    circuit_offset = {0.39, -0.34},
     craft_time = 16,
     research_count = 120,
     research_time = 30,
@@ -39,7 +40,8 @@ blast_furnace_tiers = {
     size = 5,
     modules = 3,
     fluid_volume = 1250,
-    pipe_offset = 2,
+    pipe_offsets = {-1, 1},
+    circuit_offset = {0.57, 0.42},
     craft_time = 2,
     research_count = 350,
     research_time = 45,
@@ -68,7 +70,8 @@ blast_furnace_tiers = {
     size = 7,
     modules = 4,
     fluid_volume = 2500,
-    pipe_offset = 3,
+    pipe_offsets = {-2, 0, 2},
+    circuit_offset = {0.76, 1.17},
     craft_time = 0.25,
     research_count = 1000,
     research_time = 60,
@@ -93,4 +96,14 @@ blast_furnace_tiers = {
 blast_furnace_recipes = {
   plates = "tat-blast-iron-plates",
   molten = "tat-blast-molten-iron"
+}
+
+-- The common batch is deliberately large enough for the 128x machine to
+-- remain visible: 10 ore + 1 coal -> 10 plates or 100 molten iron in 32 s at 1x.
+blast_furnace_batch = {
+  ore = 10,
+  coal = 1,
+  plates = 10,
+  molten = 100,
+  time = 32
 }

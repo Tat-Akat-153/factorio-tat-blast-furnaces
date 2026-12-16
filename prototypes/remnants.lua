@@ -1,6 +1,6 @@
 local metrics = require("prototypes.sprite-metrics")
 
-for _, tier in pairs(blast_furnace_tiers) do
+for _, tier in ipairs(blast_furnace_tiers) do
   local sprite = metrics[tier.key]
   local half = tier.size / 2
   data:extend({
