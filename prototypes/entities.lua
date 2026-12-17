@@ -29,10 +29,31 @@ local function sprite(tier, suffix, frames, columns, speed, glow, shadow)
   return layer
 end
 
+local function circuit_connectors(tier)
+  local metrics = sprite_metrics[tier.key]
+  local x, y = metrics.circuit_offset[1], metrics.circuit_offset[2]
+  local definitions = {}
+  -- variation 26 is the small universal connector used by lamps and chests.
+  -- All four directions receive the same front-mounted connector, just like
+  -- the assembling-machine template. No post-processing of sprite tables.
+  for _ = 1, 4 do
+    definitions[#definitions + 1] = circuit_connector_definitions.create_single(
+      universal_connector_template,
+      {
+        variation = 26,
+        main_offset = {x, y},
+        shadow_offset = {x + 0.34, y + 0.43},
+        show_shadow = true
+      })
+  end
+  return definitions
+end
+
 for index, tier in ipairs(blast_furnace_tiers) do
   local half = tier.size / 2
   local collision_half = half - 0.3
   local selection_half = half
+  local metrics = sprite_metrics[tier.key]
   local fluid_boxes = {}
 
   if mods["space-age"] then
@@ -50,45 +71,12 @@ for index, tier in ipairs(blast_furnace_tiers) do
       -- outlets on the same recipe and avoids multiple fluid inventories.
       volume = tier.fluid_volume,
       filter = "molten-iron",
-      -- The custom model has its own ducts. Empty directional pipe art
-      -- avoids overlaying assembler parts on the firing doors; actual pipes
-      -- and standard covers still render at each connection position.
       pipe_picture = util.empty_sprite(),
       pipe_covers = pipecoverspictures(),
       always_draw_covers = false,
       pipe_connections = connections,
       secondary_draw_orders = {north = -1}
     }
-  end
-
-  local circuit = table.deepcopy(circuit_connector_definitions["assembling-machine"])
-  -- circuit_offset is the desired main connector shift in tiles. Preserve
-  -- the template's per-layer shadow/LED offsets while translating all parts.
-  local ox = tier.circuit_offset[1] - 0.75
-  local oy = tier.circuit_offset[2] - 0.8125
-  local function move_position(position)
-    if type(position) == "table" and position[1] and position[2] then
-      position[1] = position[1] + ox
-      position[2] = position[2] + oy
-    end
-  end
-  for _, variation in ipairs(circuit) do
-    for _, layer in pairs(variation.sprites or {}) do
-      if type(layer) == "table" and layer.shift then
-        move_position(layer.shift)
-      end
-    end
-    move_position(variation.blue_led_light_offset)
-    move_position(variation.red_green_led_light_offset)
-    for _, point in pairs(variation.points or {}) do
-      for _, kind in pairs({"wire", "shadow"}) do
-        if point[kind] then
-          for _, color in pairs(point[kind]) do
-            move_position(color)
-          end
-        end
-      end
-    end
   end
 
   local entity = {
@@ -99,7 +87,7 @@ for index, tier in ipairs(blast_furnace_tiers) do
     flags = {"placeable-neutral", "placeable-player", "player-creation"},
     minable = {mining_time = 0.3 + tier.size * 0.15, result = "tat-blast-furnace-" .. tier.key},
     -- Different footprints cannot be next_upgrade targets in Factorio 2.1.
-    -- The shared fast-replacement group still permits same-size replacements.
+    -- The shared replacement group still permits same-size fast replacement.
     fast_replaceable_group = "tat-blast-furnaces",
     max_health = tier.health,
     corpse = "tat-blast-furnace-" .. tier.key .. "-remnants",
@@ -113,9 +101,12 @@ for index, tier in ipairs(blast_furnace_tiers) do
     },
     collision_box = {{-collision_half, -collision_half}, {collision_half, collision_half}},
     selection_box = {{-selection_half, -selection_half}, {selection_half, selection_half}},
-    drawing_box_vertical_extension = 5 + tier.size * 1.1,
+    drawing_box_vertical_extension = metrics.drawing_extension,
     alert_icon_shift = {0, -0.8},
-    icon_draw_specification = {scale = index == 3 and 1.8 or (index == 2 and 1.3 or 1), shift = {0, -0.35}},
+    icon_draw_specification = {
+      scale = index == 3 and 1.8 or (index == 2 and 1.3 or 1),
+      shift = {0, -0.25}
+    },
     icons_positioning = {
       {
         inventory_index = defines.inventory.crafter_modules,
@@ -124,7 +115,7 @@ for index, tier in ipairs(blast_furnace_tiers) do
       }
     },
     circuit_wire_max_distance = assembling_machine_circuit_wire_max_distance,
-    circuit_connector = circuit,
+    circuit_connector = circuit_connectors(tier),
     crafting_categories = {"tat-blast-smelting"},
     crafting_speed = tier.speed,
     animation_random_start_frame = true,
@@ -169,7 +160,7 @@ for index, tier in ipairs(blast_furnace_tiers) do
           filename = MOD .. "/graphics/entity/furnace-reflection.png",
           width = 24,
           height = 24,
-          shift = {0, 2},
+          shift = {0, selection_half * 0.45},
           variation_count = 1,
           scale = tier.size * 1.2
         },

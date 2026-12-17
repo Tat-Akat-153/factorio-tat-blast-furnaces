@@ -1,19 +1,23 @@
 {
   "name": "tat-blast-furnaces",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Tat's Blast Furnaces - 2x / 16x / 128x",
   "author": "Tat-Akat-153",
   "contact": "https://github.com/Tat-Akat-153/factorio-tat-blast-furnaces/issues",
   "homepage": "https://github.com/Tat-Akat-153/factorio-tat-blast-furnaces",
-  "description": "Adds three animated electric blast furnaces with 2x, 16x and 128x smelting speed. Consumes iron ore and coal; with Space Age it can produce either iron plates or molten iron. Includes custom shaded 3D-rendered sprites, animated fire, machinery, smoke and status lights, base-game sounds, circuit-network support, modules, quality and bilingual localization. No Vulcanus or calcite required.\n\n加入小型、中型、大型三级电动高炉，冶炼速度分别为原版石炉基准的 2、16、128 倍。消耗铁矿石与煤炭；启用 Space Age 后可选择生产铁板或熔融铁。包含原创三维渲染的等距建筑、图标、炉火、机械、烟气与状态灯动画，并支持电路、模块、质量和中英文本地化。无需 Vulcanus 或方解石。",
+  "description": "Adds three animated electric blast furnaces with 2x, 16x and 128x smelting speed. Consumes iron ore and coal; with Space Age it can produce either iron plates or molten iron. Includes original procedural industrial sprites, animated fires, fans, ram machinery, smoke and status lights, base-game sounds, circuit-network support, modules, quality and bilingual localization. No Vulcanus or calcite required.\n\n加入小型、中型、大型三级电动高炉，冶炼速度分别为 2、16、128 倍，消耗铁矿石与煤炭；启用 Space Age 后可选择生产铁板或熔融铁。包含原创程序绘制的工业建筑与图标、炉火、风机、机械、烟气和状态灯动画，并支持电路、模块、质量和中英文本地化。无需 Vulcanus 或方解石。",
   "factorio_version": "2.1",
   "dependencies": [
     "base >= 2.1.0",
-    "? space-age >= 2.1.0"
+    "? space-age >= 2.1.0",
+    "? quality >= 2.1.0",
+    "? elevated-rails >= 2.1.0"
   ],
   "package": {
     "ignore": [
       "tools",
+      ".github",
+      ".gitignore",
       "*.psd",
       "*.md"
     ]

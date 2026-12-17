@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 2026-12-18
+  Graphics:
+    - Repainted the complete set in a denser Factorio industrial style: bevelled steel panels, visible seams and rivets, refractory brick, cast furnace doors, warning-striped foundations and restrained weathering.
+    - Reworked the single-, twin- and three-shaft silhouettes and improved side-plane lighting so large machines remain readable at inventory scale.
+    - Moved the large furnace control cabinet clear of the firing doors and aligned circuit connector anchors with the visible control panels.
+    - Regenerated item, recipe and technology icons, wreck sprites, shadows, glow, fans, machinery and smoke from one deterministic Pillow renderer.
+  Compatibility:
+    - Verified with Factorio 2.1.27 both with all DLC and with Space Age, quality, recycler and elevated rails disabled.
+    - Added runtime acceptance coverage for all three tiers, all six molten-iron outlets and item mining/return.
+  Notes:
+    - Existing entity, recipe, technology and item names are unchanged; this is a drop-in visual and compatibility upgrade.
+---------------------------------------------------------------------------------------------------
 Version: 1.1.0
 Date: 2026-12-17
   Graphics:
